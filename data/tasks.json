@@ -1,0 +1,302 @@
+{
+ "questions": [
+  {
+   "text": "The bakery on Mill Street opens at six in the morning and closes at two in the afternoon. On Sundays it stays closed. The owner, Mrs. Lind, bakes rye bread every Friday.",
+   "question": "When does the bakery open?",
+   "answers": [
+    "six in the morning",
+    "at six",
+    "six"
+   ]
+  },
+  {
+   "text": "The bakery on Mill Street opens at six in the morning and closes at two in the afternoon. On Sundays it stays closed. The owner, Mrs. Lind, bakes rye bread every Friday.",
+   "question": "On which day is the bakery closed?",
+   "answers": [
+    "Sunday",
+    "Sundays",
+    "on Sundays"
+   ]
+  },
+  {
+   "text": "The bakery on Mill Street opens at six in the morning and closes at two in the afternoon. On Sundays it stays closed. The owner, Mrs. Lind, bakes rye bread every Friday.",
+   "question": "What does Mrs. Lind bake every Friday?",
+   "answers": [
+    "rye bread"
+   ]
+  },
+  {
+   "text": "The night train leaves Hamburg at 21:15 and reaches Vienna at 8:40 the next morning. Bikes need their own ticket, which costs nine euros. The dining car is at the end of the train.",
+   "question": "Where does the train arrive?",
+   "answers": [
+    "Vienna"
+   ]
+  },
+  {
+   "text": "The night train leaves Hamburg at 21:15 and reaches Vienna at 8:40 the next morning. Bikes need their own ticket, which costs nine euros. The dining car is at the end of the train.",
+   "question": "How much does a bike ticket cost?",
+   "answers": [
+    "nine euros",
+    "9 euros"
+   ]
+  },
+  {
+   "text": "The night train leaves Hamburg at 21:15 and reaches Vienna at 8:40 the next morning. Bikes need their own ticket, which costs nine euros. The dining car is at the end of the train.",
+   "question": "Where is the dining car?",
+   "answers": [
+    "at the end of the train",
+    "the end of the train"
+   ]
+  },
+  {
+   "text": "Tomas planted twelve apple trees and three cherry trees behind the barn. After the storm in April, two of the apple trees had to be replaced. The cherry trees were not damaged.",
+   "question": "How many cherry trees did Tomas plant?",
+   "answers": [
+    "three",
+    "3"
+   ]
+  },
+  {
+   "text": "Tomas planted twelve apple trees and three cherry trees behind the barn. After the storm in April, two of the apple trees had to be replaced. The cherry trees were not damaged.",
+   "question": "What damaged the apple trees?",
+   "answers": [
+    "the storm",
+    "a storm",
+    "the storm in April",
+    "storm"
+   ]
+  },
+  {
+   "text": "Tomas planted twelve apple trees and three cherry trees behind the barn. After the storm in April, two of the apple trees had to be replaced. The cherry trees were not damaged.",
+   "question": "Where did Tomas plant the trees?",
+   "answers": [
+    "behind the barn"
+   ]
+  },
+  {
+   "text": "The library lends books for four weeks and films for one week. Late returns cost twenty cents per day. Students under eighteen do not pay a yearly fee.",
+   "question": "How long can you borrow a film?",
+   "answers": [
+    "one week",
+    "for one week"
+   ]
+  },
+  {
+   "text": "The library lends books for four weeks and films for one week. Late returns cost twenty cents per day. Students under eighteen do not pay a yearly fee.",
+   "question": "What does a late return cost per day?",
+   "answers": [
+    "twenty cents",
+    "20 cents"
+   ]
+  },
+  {
+   "text": "The library lends books for four weeks and films for one week. Late returns cost twenty cents per day. Students under eighteen do not pay a yearly fee.",
+   "question": "Who does not pay a yearly fee?",
+   "answers": [
+    "students under eighteen",
+    "students under 18"
+   ]
+  },
+  {
+   "text": "The pump failed because sand had blocked the filter. The technician cleaned the filter, replaced a cracked seal and started the pump again. The repair took ninety minutes.",
+   "question": "Why did the pump fail?",
+   "answers": [
+    "sand had blocked the filter",
+    "sand blocked the filter",
+    "because sand had blocked the filter"
+   ]
+  },
+  {
+   "text": "The pump failed because sand had blocked the filter. The technician cleaned the filter, replaced a cracked seal and started the pump again. The repair took ninety minutes.",
+   "question": "Which part was replaced?",
+   "answers": [
+    "a cracked seal",
+    "the seal",
+    "cracked seal"
+   ]
+  },
+  {
+   "text": "The pump failed because sand had blocked the filter. The technician cleaned the filter, replaced a cracked seal and started the pump again. The repair took ninety minutes.",
+   "question": "How long did the repair take?",
+   "answers": [
+    "ninety minutes",
+    "90 minutes"
+   ]
+  },
+  {
+   "text": "Lake Orna is forty metres deep and freezes only in very cold winters. In summer a small ferry connects the villages of Brann and Solvik. Swimming is not allowed near the dam.",
+   "question": "How deep is Lake Orna?",
+   "answers": [
+    "forty metres",
+    "40 metres"
+   ]
+  },
+  {
+   "text": "Lake Orna is forty metres deep and freezes only in very cold winters. In summer a small ferry connects the villages of Brann and Solvik. Swimming is not allowed near the dam.",
+   "question": "Which village does the ferry connect with Brann?",
+   "answers": [
+    "Solvik"
+   ]
+  },
+  {
+   "text": "Lake Orna is forty metres deep and freezes only in very cold winters. In summer a small ferry connects the villages of Brann and Solvik. Swimming is not allowed near the dam.",
+   "question": "Where is swimming not allowed?",
+   "answers": [
+    "near the dam"
+   ]
+  },
+  {
+   "text": "The team first wanted to build the app for tablets. After talking to thirty nurses, they chose phones instead, because nurses always carry a phone. The first version was ready in May.",
+   "question": "Which device did the team choose in the end?",
+   "answers": [
+    "phones",
+    "phone"
+   ]
+  },
+  {
+   "text": "The team first wanted to build the app for tablets. After talking to thirty nurses, they chose phones instead, because nurses always carry a phone. The first version was ready in May.",
+   "question": "How many nurses did the team talk to?",
+   "answers": [
+    "thirty",
+    "30",
+    "thirty nurses"
+   ]
+  },
+  {
+   "text": "The team first wanted to build the app for tablets. After talking to thirty nurses, they chose phones instead, because nurses always carry a phone. The first version was ready in May.",
+   "question": "When was the first version ready?",
+   "answers": [
+    "May",
+    "in May"
+   ]
+  },
+  {
+   "text": "Copper conducts electricity better than aluminium, but aluminium is much lighter. This is why long power lines are usually made of aluminium. Cables in houses are mostly made of copper.",
+   "question": "Which of the two metals is lighter?",
+   "answers": [
+    "aluminium"
+   ]
+  },
+  {
+   "text": "Copper conducts electricity better than aluminium, but aluminium is much lighter. This is why long power lines are usually made of aluminium. Cables in houses are mostly made of copper.",
+   "question": "What are cables in houses mostly made of?",
+   "answers": [
+    "copper"
+   ]
+  },
+  {
+   "text": "Copper conducts electricity better than aluminium, but aluminium is much lighter. This is why long power lines are usually made of aluminium. Cables in houses are mostly made of copper.",
+   "question": "Which metal conducts electricity better?",
+   "answers": [
+    "copper"
+   ]
+  },
+  {
+   "text": "The museum has two floors. Paintings are on the upper floor, and old machines are on the ground floor. Guided tours start at eleven and at three, and they are free for children.",
+   "question": "What can you see on the ground floor?",
+   "answers": [
+    "old machines",
+    "machines"
+   ]
+  },
+  {
+   "text": "The museum has two floors. Paintings are on the upper floor, and old machines are on the ground floor. Guided tours start at eleven and at three, and they are free for children.",
+   "question": "For whom are the tours free?",
+   "answers": [
+    "children",
+    "for children"
+   ]
+  },
+  {
+   "text": "The museum has two floors. Paintings are on the upper floor, and old machines are on the ground floor. Guided tours start at eleven and at three, and they are free for children.",
+   "question": "How many floors does the museum have?",
+   "answers": [
+    "two",
+    "2"
+   ]
+  },
+  {
+   "text": "Amira wrote her first letter to Jonas in 1987. He answered only a year later, from Lisbon, where he had found work on a ship. They finally met in 1990 in Oslo.",
+   "question": "In which year did Amira and Jonas meet?",
+   "answers": [
+    "1990",
+    "in 1990"
+   ]
+  },
+  {
+   "text": "Amira wrote her first letter to Jonas in 1987. He answered only a year later, from Lisbon, where he had found work on a ship. They finally met in 1990 in Oslo.",
+   "question": "Where was Jonas when he answered?",
+   "answers": [
+    "Lisbon",
+    "in Lisbon"
+   ]
+  },
+  {
+   "text": "Amira wrote her first letter to Jonas in 1987. He answered only a year later, from Lisbon, where he had found work on a ship. They finally met in 1990 in Oslo.",
+   "question": "Who wrote the first letter?",
+   "answers": [
+    "Amira"
+   ]
+  }
+ ],
+ "reviews": [
+  {
+   "text": "{} was friendly and solved my problem in five minutes.",
+   "positive": 1
+  },
+  {
+   "text": "{} forgot my order twice and never said sorry.",
+   "positive": 0
+  },
+  {
+   "text": "I waited two hours, and then {} told me to come back tomorrow.",
+   "positive": 0
+  },
+  {
+   "text": "Thanks to {}, the move was quick and nothing broke.",
+   "positive": 1
+  },
+  {
+   "text": "{} explained every step clearly. I would book this course again.",
+   "positive": 1
+  },
+  {
+   "text": "The room was dirty, and {} did not care.",
+   "positive": 0
+  },
+  {
+   "text": "{} repaired my bike perfectly and for a fair price.",
+   "positive": 1
+  },
+  {
+   "text": "{} shouted at the guests. We will not come back.",
+   "positive": 0
+  },
+  {
+   "text": "The food was cold when {} finally brought it.",
+   "positive": 0
+  },
+  {
+   "text": "{} stayed late to help me. Great service!",
+   "positive": 1
+  }
+ ],
+ "names": {
+  "German": [
+   "Lukas",
+   "Hannah"
+  ],
+  "Arabic": [
+   "Omar",
+   "Layla"
+  ],
+  "Turkish": [
+   "Emre",
+   "Zeynep"
+  ],
+  "Polish": [
+   "Piotr",
+   "Agnieszka"
+  ]
+ }
+}
