@@ -10,11 +10,20 @@ def tokens(text):
     return re.findall(r"[a-z0-9]+", text.lower())
 
 
+def without_articles(text):
+    return [word for word in tokens(text) if word not in ("a", "an", "the")]
+
+
 def exact_match(answer, references):
     """Capital letters, punctuation and articles do not count."""
-    def clean(text):
-        return [word for word in tokens(text) if word not in ("a", "an", "the")]
-    return float(any(clean(answer) == clean(reference) for reference in references))
+    return float(any(without_articles(answer) == without_articles(reference) for reference in references))
+
+
+def contains(answer, references):
+    """1 if a right answer is somewhere in the text. Fair to models that answer in whole sentences,
+    but too kind to a model that only repeats everything it has read."""
+    text = " {0} ".format(" ".join(without_articles(answer)))
+    return float(any(" {0} ".format(" ".join(without_articles(reference))) in text for reference in references))
 
 
 def f_score(shared, answer_length, reference_length):

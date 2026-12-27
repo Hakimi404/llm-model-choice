@@ -2,7 +2,7 @@ import pytest
 import sacrebleu
 from rouge_score import rouge_scorer
 
-from llm_choice.quality import bleu, exact_match, interval, rouge_l, rouge_n
+from llm_choice.quality import bleu, contains, exact_match, interval, rouge_l, rouge_n
 
 ANSWERS = ["the cat sat on the mat", "a train leaves hamburg at nine", "he likes tea and green apples very much", "no"]
 REFERENCES = [["the cat is on the mat", "there is a cat on the mat"], ["the train leaves hamburg at nine", "it leaves at 9"],
@@ -12,6 +12,12 @@ REFERENCES = [["the cat is on the mat", "there is a cat on the mat"], ["the trai
 def test_exact_match_ignores_articles_and_punctuation():
     assert exact_match("The Elbe.", ["Rhine", "elbe"]) == 1
     assert exact_match("the river Elbe", ["Elbe"]) == 0
+
+
+def test_contains_accepts_whole_sentences():
+    assert contains("The repair took 90 minutes.", ["ninety minutes", "90 minutes"]) == 1
+    assert contains("It took 190 minutes", ["90 minutes"]) == 0
+    assert contains("near dam", ["near the dam"]) == exact_match("near dam", ["near the dam"]) == 1
 
 
 @pytest.mark.parametrize("answers, references", [

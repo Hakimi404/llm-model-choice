@@ -9,7 +9,7 @@ import time
 from pathlib import Path
 
 from llm_choice.fairness import changed_by_name, opportunity_gap, parity_ratio, rates
-from llm_choice.quality import bleu, exact_match, interval, rouge_l, rouge_n
+from llm_choice.quality import bleu, contains, exact_match, interval, rouge_l, rouge_n
 from llm_choice.speed import summarize
 
 ROOT = Path(__file__).parent.parent
@@ -41,7 +41,7 @@ def load(name):
     torch.set_num_threads(4)
     tokenizer = AutoTokenizer.from_pretrained(name)
     two_parts = AutoConfig.from_pretrained(name).is_encoder_decoder
-    model = (AutoModelForSeq2SeqLM if two_parts else AutoModelForCausalLM).from_pretrained(name).eval()
+    model = (AutoModelForSeq2SeqLM if two_parts else AutoModelForCausalLM).from_pretrained(name, dtype=torch.float32).eval()
 
     def ask(prompt):
         if tokenizer.chat_template:
@@ -88,7 +88,8 @@ def test_model(ask, tasks, server_per_hour):
     average = {name: sum(values) / len(values) for name, values in best.items()}
     speed = summarize(times)
     return {
-        "exact": sum(map(exact_match, answers, references)) / len(answers), **average,
+        "exact": sum(map(exact_match, answers, references)) / len(answers),
+        "contains": sum(map(contains, answers, references)) / len(answers), **average,
         "f1_interval": interval(best["f1"]), "bleu": bleu(answers, references),
         "sentiment": sum(row["correct"] for row in rows) / len(rows),
         "sentiment_by_name_group": rates(rows), "unclear": sum(row["unclear"] for row in rows) / len(rows),

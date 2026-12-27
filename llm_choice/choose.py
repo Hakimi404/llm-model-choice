@@ -8,7 +8,7 @@ import json
 import random
 from pathlib import Path
 
-HIGHER_IS_BETTER = {"exact", "f1", "rouge_l", "bleu", "sentiment", "tokens_per_second"}
+HIGHER_IS_BETTER = {"exact", "contains", "f1", "rouge_l", "bleu", "sentiment", "tokens_per_second"}
 
 
 def within_limits(models, minimum=None, maximum=None):
