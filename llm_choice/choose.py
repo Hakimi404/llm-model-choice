@@ -51,8 +51,18 @@ def stability(models, weights, rounds=2000, seed=0):
     return {name: count / rounds for name, count in wins.items()}
 
 
-def pairs(texts):
-    return {key: float(value) for key, value in (text.split("=") for text in texts)}
+def pairs(texts, known):
+    """Read "f1=3 seconds_p95=1". A misspelled name must not be ignored or end in a crash."""
+    result = {}
+    for text in texts:
+        name, _, value = text.partition("=")
+        if name not in known:
+            raise SystemExit("There is no value called {0!r}. Possible: {1}".format(name, ", ".join(sorted(known))))
+        try:
+            result[name] = float(value)
+        except ValueError:
+            raise SystemExit("{0!r} needs a number, for example {1}=1".format(text, name)) from None
+    return result
 
 
 def main():
@@ -63,8 +73,13 @@ def main():
     parser.add_argument("--weights", nargs="+", required=True, metavar="NAME=WEIGHT")
     args = parser.parse_args()
     everyone = json.loads(args.file.read_text(encoding="utf-8"))["models"]
-    weights = pairs(args.weights)
-    models = within_limits(everyone, pairs(args.min), pairs(args.max))
+    # Only plain numbers that every model has can be compared
+    known = set.intersection(*({key for key, value in values.items() if isinstance(value, (int, float))}
+                               for values in everyone.values()))
+    weights = pairs(args.weights, known)
+    if min(weights.values()) < 0 or not sum(weights.values()):
+        raise SystemExit("Weights must not be negative, and at least one must be more than 0.")
+    models = within_limits(everyone, pairs(args.min, known), pairs(args.max, known))
     for name in everyone.keys() - models.keys():
         print("{0} breaks a limit".format(name))
     if not models:
