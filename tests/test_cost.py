@@ -1,6 +1,6 @@
 import pytest
 
-from llm_choice.cost import break_even, cache_gb, request_cost, weights_gb
+from llm_choice.cost import break_even, cache_gb, capacity, request_cost, weights_gb
 
 
 def test_request_cost():
@@ -10,6 +10,12 @@ def test_request_cost():
 
 def test_break_even():
     assert break_even(0.01, 1) == 73_000
+
+
+def test_capacity():
+    # Four slots with two seconds each are two answers per second, and 70 % of that is 1.4
+    assert capacity(2, 4) == pytest.approx(1.4 * 3600 * 730)
+    assert capacity(20, 4) == pytest.approx(capacity(2, 4) / 10)
 
 
 def test_memory():

@@ -22,6 +22,11 @@ def break_even(cost_per_request, server_per_hour):
     return server_per_hour * HOURS_PER_MONTH / cost_per_request
 
 
+def capacity(seconds, slots, busy=0.7):
+    """Requests that one server can answer in a month. Above about 70 % load the waiting time explodes (see speed.py)."""
+    return busy * slots / seconds * 3600 * HOURS_PER_MONTH
+
+
 def weights_gb(billion_parameters, bits=16):
     return billion_parameters * bits / 8
 
@@ -38,13 +43,18 @@ def main():
     parser.add_argument("--input-price", type=float, required=True, help="per million tokens")
     parser.add_argument("--output-price", type=float, required=True, help="per million tokens")
     parser.add_argument("--server-per-hour", type=float, required=True)
+    parser.add_argument("--seconds", type=float, default=2, help="average time for one answer on the server")
+    parser.add_argument("--slots", type=int, default=4, help="answers at the same time on the server")
     args = parser.parse_args()
     one = request_cost(args.input_tokens, args.output_tokens, args.input_price, args.output_price)
-    limit = break_even(one, args.server_per_hour)
+    limit, most = break_even(one, args.server_per_hour), capacity(args.seconds, args.slots)
     print("1,000 requests over the API: {0:.2f}".format(1000 * one))
     print("Server for one month:        {0:,.0f}".format(args.server_per_hour * HOURS_PER_MONTH))
-    print("The server is cheaper from {0:,.0f} requests per month ({1:.1f} per minute), if it can handle that many."
-          .format(limit, limit / HOURS_PER_MONTH / 60))
+    print("The server pays off from {0:,.0f} requests per month ({1:.1f} per minute).".format(
+        limit, limit / HOURS_PER_MONTH / 60))
+    # More servers do not help: they bring more requests and more costs at the same rate
+    print("It can answer about {0:,.0f} per month, so {1}.".format(
+        most, "it can be the cheaper choice" if most > limit else "the API is always cheaper"))
 
 
 if __name__ == "__main__":
