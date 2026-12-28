@@ -22,6 +22,11 @@ def test_weights_decide():
     assert max(fast, key=fast.get) == "small"
 
 
+def test_fairer_model_wins():
+    result = scores({"fair": {"parity_ratio": 1.0}, "unfair": {"parity_ratio": 0.5}}, {"parity_ratio": 1})
+    assert result == {"fair": 1, "unfair": 0}
+
+
 def test_stability():
     clear, close = stability(MODELS, {"f1": 9, "seconds_p95": 1}), stability(MODELS, {"f1": 1, "seconds_p95": 0.75})
     assert clear["large"] == 1
